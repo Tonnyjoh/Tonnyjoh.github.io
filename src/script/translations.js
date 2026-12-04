@@ -65,8 +65,11 @@ const translations = {
     // Experience section
     "exp_cmd": "cat experience.txt",
     "exp_title": "Professional Experience",
-    "exp_lantorian_dev": "Full-Stack Developer - CDI",
-    "exp_lantorian_desc": "Full responsibility for the complete development cycle of web applications: from back-end (architecture, API, databases) to front-end (dynamic interfaces, UX/UI).",
+    "exp_bv_dev": "Full-Stack Developer",
+    "exp_bv_desc": "Design and delivery of business platforms (Laravel, PostgreSQL, Next.js in TypeScript) in real estate, payroll portage and software building blocks: 4 products in production. Integration of AI agents that read documents and extract verified data, validated by the user before saving.",
+    "date_bv": "January 2026 - present",
+    "exp_lantorian_dev": "Full-Stack Developer",
+    "exp_lantorian_desc": "Stock and sales management app for a network of shops and their warehouse, on web and Android, with inter-shop transfers and sync (Laravel, React, PostgreSQL).",
     "exp_freelance_dev": "Freelance Developer",
     "exp_freelance_desc": "Freelance web development projects:",
     "exp_freelance_p1": "Tourism Accommodation Website - Dec 2025 · Next.js, React, Tailwind CSS",
@@ -82,7 +85,7 @@ const translations = {
     "exp_a_project": "A 48h project for each weekend",
 
     // Dates
-    "date_lantorian": "October 2025 - present",
+    "date_lantorian": "October 2025 - January 2026",
     "date_freelance": "December 2025 - February 2026",
     "date_etech": "May 2025 - August 2025",
     "date_luminia": "November 2024 - October 2025",
@@ -204,8 +207,11 @@ const translations = {
     // Experience section
     "exp_cmd": "cat experience.txt",
     "exp_title": "Expériences Professionnelles",
-    "exp_lantorian_dev": "Développeur Full-Stack - CDI",
-    "exp_lantorian_desc": "Conception et développement d'applications web : prise en charge de l'intégralité du cycle de développement, du back-end (architecture, API, bases de données) au front-end (interfaces dynamiques, UX/UI).",
+    "exp_bv_dev": "Développeur Full-Stack",
+    "exp_bv_desc": "Conception et livraison de plateformes métier (Laravel, PostgreSQL, Next.js en TypeScript), dans l'immobilier, le portage salarial et la vente de briques logicielles : 4 produits en production. Intégration d'agents IA qui lisent des documents et en extraient des données vérifiées, validées par l'utilisateur avant enregistrement.",
+    "date_bv": "Janvier 2026 - présent",
+    "exp_lantorian_dev": "Développeur Full-Stack",
+    "exp_lantorian_desc": "Application de gestion du stock et des ventes d'un réseau de boutiques et de son entrepôt, sur web et Android, avec transferts entre boutiques et synchronisation (Laravel, React, PostgreSQL).",
     "exp_freelance_dev": "Développeur Freelance",
     "exp_freelance_desc": "Développement de projets web en freelance :",
     "exp_freelance_p1": "Site Vitrine Hébergement Touristique - Déc 2025 · Next.js, React, Tailwind CSS",
@@ -221,7 +227,7 @@ const translations = {
     "exp_a_project": "Un projet de 48h pour chaque weekend",
 
     // Dates
-    "date_lantorian": "Octobre 2025 - présent",
+    "date_lantorian": "Octobre 2025 - Janvier 2026",
     "date_freelance": "Décembre 2025 - Février 2026",
     "date_etech": "Mai 2025 - Août 2025",
     "date_luminia": "Novembre 2024 - Octobre 2025",
