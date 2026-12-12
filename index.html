@@ -52,16 +52,15 @@
     </noscript>
     <link href="./src/output.css" rel="stylesheet">
     <style>
-        /* Bulle de verre du hero (src/script/orb.js) : inlinée, le fichier ne pesant
-           pas assez pour justifier une requête bloquante séparée. */
-        .orb-hero { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-        .orb-hero canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s cubic-bezier(0.23, 1, 0.32, 1); }
-        .orb-hero canvas.is-ready { opacity: 1; }
-        .orb-on .orb-hero-card { background: rgba(243, 244, 246, 0.66); backdrop-filter: blur(8px) saturate(118%); -webkit-backdrop-filter: blur(8px) saturate(118%); border: 1px solid rgba(17, 24, 39, 0.07); }
-        .dark.orb-on .orb-hero-card { background: rgba(18, 18, 18, 0.55); border-color: rgba(255, 255, 255, 0.08); }
-        @media (prefers-reduced-motion: reduce) {
-            .orb-hero canvas { transition-duration: 0.01ms; }
-        }
+        /* Récit : chapitres. */
+        .story-chapter { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #059669; margin-bottom: 0.25rem; }
+        .dark .story-chapter { color: #34d399; }
+        .story-intro { font-size: 1.0625rem; margin-bottom: 1.5rem; }
+        /* Contraste : le gris moyen de Tailwind (#6b7280) est trop pâle sur fond sombre (< AA). */
+        .dark .text-gray-500, .dark .text-gray-600 { color: #aab2bd; }
+        .more-projects > summary { cursor: pointer; list-style: none; padding: 0.75rem 1rem; border: 1px dashed currentColor; border-radius: 0.5rem; text-align: center; margin-top: 1.5rem; }
+        .more-projects > summary::-webkit-details-marker { display: none; }
+        .more-projects[open] > summary { margin-bottom: 1.5rem; }
         .flag-icon { width: 24px; height: 16px; transition: all 0.3s ease; }
         .language-toggle { display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 6px; background: rgba(255,255,255,0.1); transition: all 0.3s ease; }
         .language-toggle:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
@@ -213,14 +212,12 @@
         <i class="fas fa-sun text-yellow-300 hidden dark:block" aria-hidden="true"></i>
     </button>
 </div>
-<!-- Scène three.js en fond de page : une pose par section. Voir src/script/orb.js -->
-<div id="orbHero" class="orb-hero" aria-hidden="true"></div>
 
 
 <!-- Header with terminal style -->
 <header id="about" class="container mx-auto px-4 py-16 fade-in language-transition">
     <div class="max-w-4xl mx-auto">
-        <div class="orb-hero-card bg-gray-100 dark:bg-darkgray p-8 rounded-lg shadow-sm">
+        <div class="bg-gray-100 dark:bg-darkgray p-8 rounded-lg shadow-sm">
             <div class="flex items-center mb-6">
                 <div class="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
                 <div class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></div>
@@ -273,12 +270,12 @@
                         </div>
                     </div>
                 </div>
-                <p class="text-gray-500 dark:text-gray-400" data-i18n="developer_title">Développeur Full-Stack</p>
+                <p class="text-xl text-green-600 dark:text-green-400 mono" data-i18n="developer_title">Développeur Full-Stack</p>
             </div>
 
             <div class="terminal-output mb-6">
                 <p class="mono text-gray-600 dark:text-gray-400 mb-2 command-line">cat about.txt</p>
-                <p class="text-gray-700 dark:text-gray-300 leading-relaxed output-line" data-i18n="about_text">
+                <p class="text-gray-700 dark:text-gray-200 text-lg md:text-xl leading-relaxed output-line" data-i18n="about_text">
                     Développeur full-stack avec un solide historique de livraison d'applications web de bout en bout, de l'architecture et de la conception d'API jusqu'à des interfaces réactives et performantes. Capable de traduire des besoins métier complexes en solutions scalables et prêtes pour la production, avec une attention constante à la qualité du code, à l'excellence technique et à l'impact mesurable.
                 </p>
             </div>
@@ -287,10 +284,10 @@
                 <p class="mono text-gray-600 dark:text-gray-400 mb-2 command-line">ls</p>
                 <div class="ls-nav mono" role="navigation" aria-label="Sections du site">
                     <a href="#about">about/</a>
-                    <a href="#skills">skills/</a>
-                    <a href="#projects">projects/</a>
-                    <a href="#experiences">experience/</a>
                     <a href="#formation">formation/</a>
+                    <a href="#experiences">experience/</a>
+                    <a href="#projects">projects/</a>
+                    <a href="#skills">skills/</a>
                     <a href="#contact">contact/</a>
                 </div>
             </div>
@@ -323,189 +320,286 @@
 <!-- Main content -->
 <main class="container mx-auto px-4">
     <!-- Skills section -->
-    <section id="skills" class="mb-20 fade-in language-transition">
+    <section id="formation" class="mb-20 fade-in">
         <div class="max-w-4xl mx-auto">
+            <p class="story-chapter" data-i18n="ch_formation">Chapitre 1 · Le décollage</p>
+            <p class="story-intro text-gray-600 dark:text-gray-400" data-i18n="ch_formation_text">Tout commence ici : les bases avant de quitter le sol.</p>
             <div class="terminal-output mb-8">
-                <p class="mono text-gray-600 dark:text-gray-400 command-line" data-i18n="skills_cmd">ls skills/</p>
-                <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6" data-i18n="skills_title">Compétences Techniques</h2>
+                <p class="mono text-gray-600 dark:text-gray-400 command-line" data-i18n="edu_cmd">cat formation.txt</p>
+                <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6" data-i18n="edu_title">Formations</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Langages de programmation -->
+            <div class="space-y-8">
+
+                <!-- Formation 3 - Master 2 Université Côte d'Azur (MBDS) -->
                 <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                    <div class="flex items-center mb-6">
-                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center mr-4">
-                            <i class="fas fa-code text-green-500 dark:text-green-400"></i>
-                        </div>
-                        <h3 class="mono text-xl font-semibold" data-i18n="skills_languages">Langages de programmation</h3>
+                    <p class="text-lg font-medium text-gray-900 dark:text-white mb-1 output-line">Université Côte d'Azur (MBDS)</p>
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <h3 class="text-base text-gray-600 dark:text-gray-300" data-i18n="edu_master2_title">MASTER 2</h3>
+                        <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_master2">2026 - en cours</span>
                     </div>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>C</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 30%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>Java</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 55%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>JavaScript</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 50%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>PHP</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 65%"></div>
-                            </div>
-                        </div>
+                    <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="edu_master2_desc">
+                        Master 2 à l'Université Côte d'Azur (parcours MBDS).
+                    </p>
+                </div>
+
+                <!-- Formation 2 - Master 1 IT University -->
+                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                    <p class="text-lg font-medium text-gray-900 dark:text-white mb-1 output-line">IT University</p>
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <h3 class="text-base text-gray-600 dark:text-gray-300" data-i18n="edu_master1_title">MASTER 1</h3>
+                        <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_master1">2025 - 2026</span>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="edu_master1_desc">
+                        Cycle Master en informatique à IT University, spécialisation en développement logiciel avancé, IA et systèmes intelligents. Approfondissement en architecture logicielle, cloud, data science et gestion de projet.
+                    </p>
+                </div>
+
+                <!-- Formation 1 - eTech -->
+                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                    <p class="text-lg font-medium text-gray-900 dark:text-white mb-1 output-line">eTech • Madagascar</p>
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <h3 class="text-base text-gray-600 dark:text-gray-300" data-i18n="edu_php_title">Formation PHP Avancé</h3>
+                        <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_php_training">Mai 2025</span>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="edu_php_desc">
+                        Formation intensive en développement PHP avec le framework Symfony.
+                        Apprentissage des bonnes pratiques, architecture MVC, sécurité et performance des applications web.
+                    </p>
+                    <div class="mt-4">
+                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300" data-i18n="edu_php_skills">Compétences acquises:</span>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 mt-2 space-y-1">
+                            <li data-i18n="edu_php_skill1">Développement d'applications web avec Symfony</li>
+                            <li data-i18n="edu_php_skill2">Conception d'API RESTful</li>
+                            <li data-i18n="edu_php_skill3">Optimisation des performances</li>
+                            <li data-i18n="edu_php_skill4">Sécurité des applications web</li>
+                            <li data-i18n="edu_php_skill5">Tests unitaires et fonctionnels</li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Frameworks -->
+                <!-- Formation précédente -->
                 <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                    <div class="flex items-center mb-6">
-                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center mr-4">
-                            <i class="fas fa-cubes text-green-500 dark:text-green-400"></i>
-                        </div>
-                        <h3 class="mono text-xl font-semibold" data-i18n="skills_frameworks">Frameworks</h3>
+                    <p class="text-lg font-medium text-gray-900 dark:text-white mb-1 output-line">Institut Supérieur Polytechnique de Madagascar</p>
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <h3 class="text-base text-gray-600 dark:text-gray-300" data-i18n="edu_licence_title">Licence en Informatique et Télécommunication</h3>
+                        <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_licence">2021 - 2024</span>
                     </div>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>Laravel</span>
+                    <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="edu_licence_desc">
+                        Formation complète en informatique avec spécialisation en développement logiciel et systèmes intelligents.
+                        Acquisition de compétences en programmation, bases de données et intelligence artificielle.
+                    </p>
+                </div>
+                <!-- Certifications GRID -->
+                <div class="mb-12">
+                    <div class="terminal-output mb-8">
+                        <p class="mono text-gray-600 dark:text-gray-400 command-line" data-i18n="cert_cmd">ls certifications/</p>
+                        <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6" data-i18n="cert_title">Certifications</h2>
+                    </div>
+                    <!-- Grille responsive -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+                        <!-- Certification 1 -->
+                        <button
+                            class="relative group rounded-xl overflow-hidden border-2 border-green-300 dark:border-green-800 bg-white dark:bg-darkgray shadow hover:shadow-xl hover:border-green-600 dark:hover:border-green-400 transition-all duration-200 focus:outline-none"
+                            onclick="openCertModal('https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/153603941', 'Framework Valley: React (Codédex, 2025)', 'https://www.credential.net/3bcdfe58-9824-4b78-888c-d0d17f8ce0a7#acc.hq04WnEJ')">
+                            <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/153603941"
+                                alt="Certification React Codédex" loading="lazy" decoding="async"
+                                class="object-cover w-full h-28 sm:h-32 md:h-36 opacity-90 group-hover:opacity-100 transition duration-300" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-green-400/60 dark:from-green-800/70 to-transparent opacity-80 group-hover:opacity-90 transition duration-300">
                             </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 50%"></div>
+                            <div
+                                class="absolute bottom-0 left-0 w-full px-2 py-1 bg-black/70 text-white text-xs text-center">
+                                Framework Valley: React
                             </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>Symfony</span>
+                            <div> 
+                                 <i class="rounded-full shadow absolute top-2 right-2 bg-white dark:bg-darkgray/80 fas fa-external-link-alt text-green-600 dark:text-green-400 p-2"></i>
                             </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 40%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>CodeIgniter</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 46%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>Vue.js</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 45%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>React</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 46%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>Next.js</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 50%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>Angular</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 35%"></div>
-                            </div>
-                        </div>
+                        </button>
+                            <!-- Certification PHP -->
+                            <button
+                                class="relative group rounded-xl overflow-hidden border-2 border-green-300 dark:border-green-800 bg-white dark:bg-darkgray shadow hover:shadow-xl hover:border-green-600 dark:hover:border-green-400 transition-all duration-200 focus:outline-none"
+                                onclick="openCertModal('src/assets/php_certif.jpg', 'Certification PHP Avancé (eTech, 2025)', '')">
+                                <img src="src/assets/php_certif.jpg"
+                                    alt="Certification PHP Avancé" loading="lazy" decoding="async"
+                                    class="object-cover w-full h-28 sm:h-32 md:h-36 opacity-90 group-hover:opacity-100 transition duration-300" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-green-400/60 dark:from-green-800/70 to-transparent opacity-80 group-hover:opacity-90 transition duration-300">
+                                </div>
+                                <div
+                                    class="absolute bottom-0 left-0 w-full px-2 py-1 bg-black/70 text-white text-xs text-center">
+                                    PHP Avancé 
+                                </div>
+                                <div> 
+                                 <i class="rounded-full shadow absolute top-2 right-2 bg-white dark:bg-darkgray/80 fas fa-external-link-alt text-green-600 dark:text-green-400 p-2"></i>
+                                </div>
+                            </button>
+                        <!-- Add more certifications as needed -->
                     </div>
                 </div>
+                <!-- /Certifications GRID -->
+            </div>
+        </div>
+    </section>
 
-                <!-- Bases de données -->
-                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                    <div class="flex items-center mb-6">
-                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center mr-4">
-                            <i class="fas fa-database text-green-500 dark:text-green-400"></i>
-                        </div>
-                        <h3 class="mono text-xl font-semibold" data-i18n="skills_databases">Base de données</h3>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>MySQL</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 50%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>PostgreSQL</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 40%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1 text-sm text-gray-600 dark:text-gray-400">
-                                <span>NoSQL</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="--progress-width: 35%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <section id="experiences" class="mb-20 fade-in language-transition">
+        <div class="max-w-4xl mx-auto">
+            <p class="story-chapter" data-i18n="ch_experiences">Chapitre 2 · Le voyage</p>
+            <p class="story-intro text-gray-600 dark:text-gray-400" data-i18n="ch_experiences_text">Les missions qui ont fait avancer la fusée.</p>
+            <div class="terminal-output mb-8">
+                <p class="mono text-gray-600 dark:text-gray-400 command-line" data-i18n="exp_cmd">cat experience.txt</p>
+                <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6" data-i18n="exp_title">Expériences Professionnelles</h2>
+            </div>
 
-                <!-- Outils & Technologies -->
-                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                    <div class="flex items-center mb-6">
-                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center mr-4">
-                            <i class="fas fa-tools text-green-500 dark:text-green-400"></i>
+            <div class="space-y-8">
+                <!-- Timeline container -->
+                <div class="relative">
+                    <!-- Timeline line -->
+                    <div class="absolute left-5 h-full w-0.5 bg-green-200 dark:bg-gray-700"></div>
+
+                    <!-- Experience 0 - Blue Valoris -->
+                    <div class="relative pl-16 pb-8 group">
+                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
+                            <i class="fas fa-building"></i>
                         </div>
-                        <h3 class="mono text-xl font-semibold" data-i18n="skills_tools">Outils & Technologies</h3>
+                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                            <p class="text-lg font-medium text-gray-900 dark:text-white mb-1 output-line">Blue Valoris • Madagascar</p>
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                                <h3 class="text-base text-gray-600 dark:text-gray-300" data-i18n="exp_bv_dev">Développeur Full-Stack</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_bv">Janvier 2026 - présent</span>
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="exp_bv_desc">
+                                Conception et livraison de plateformes métier (Laravel, PostgreSQL, Next.js en TypeScript), dans l'immobilier, le portage salarial et la vente de briques logicielles : 4 produits en production. Intégration d'agents IA qui lisent des documents et en extraient des données vérifiées, validées par l'utilisateur avant enregistrement.
+                            </p>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="tag px-3 py-1 rounded-full text-sm">Git</span>
-                        <span class="tag px-3 py-1 rounded-full text-sm">GitHub</span>
-                        <span class="tag px-3 py-1 rounded-full text-sm">Linux</span>
-                        <span class="tag px-3 py-1 rounded-full text-sm">Arduino</span>
-                        <span class="tag px-3 py-1 rounded-full text-sm">Tailwindcss</span>
-                        <span class="tag px-3 py-1 rounded-full text-sm">Supabase</span>
-                        <span class="tag px-3 py-1 rounded-full text-sm">Agile / Scrum</span>
+
+                    <!-- Experience 1 - Lantorian -->
+                    <div class="relative pl-16 pb-8 group">
+                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                            <p class="text-lg font-medium text-gray-900 dark:text-white mb-1 output-line">Lantorian • Madagascar</p>
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                                <h3 class="text-base text-gray-600 dark:text-gray-300" data-i18n="exp_lantorian_dev">Développeur Full-Stack</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_lantorian">Octobre 2025 - Janvier 2026</span>
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="exp_lantorian_desc">
+                                Application de gestion du stock et des ventes d'un réseau de boutiques et de son entrepôt, sur web et Android, avec transferts entre boutiques et synchronisation (Laravel, React, PostgreSQL).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Experience 2 - Freelance -->
+                    <div class="relative pl-16 pb-8 group">
+                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                                <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="exp_freelance_dev">Développeur Freelance</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_freelance">Décembre 2025 - Février 2026</span>
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-300 output-line mb-2" data-i18n="exp_freelance_desc">Développement de projets web en freelance :</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400 text-sm">
+                                <li data-i18n="exp_freelance_p1">Site Vitrine Hébergement Touristique — Déc 2025 · Next.js, React, Tailwind CSS</li>
+                                <li data-i18n="exp_freelance_p2">Plateforme B2B Formation & Conseil — Jan–Fév 2026 · Next.js, Laravel, PostgreSQL, Tailwind CSS</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Experience 3 - eTech -->
+                    <div class="relative pl-16 pb-8 group">
+                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                            <p class="text-lg font-medium text-gray-900 dark:text-white mb-1 output-line">eTech • Madagascar</p>
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                                <h3 class="text-base text-gray-600 dark:text-gray-300" data-i18n="exp_etech_dev">Développeur Full-Stack - Stage</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_etech">Mai 2025 - Août 2025</span>
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="exp_etech_desc">
+                                Développement d'une application web de surveillance en temps réel (destinée à la sécurité) avec un back-end en Symfony, utilisant Mercure pour le push temps réel vers le front-end. Conception d'une UX réactive avec React pour une interface dynamique, fluide et moderne. Implémentation de communications bidirectionnelles côté client/serveur (pub/sub, actualisation live sans rafraîchissement manuel).
+                            </p>
+                            <div class="flex space-x-3 mt-4">
+                                <a href="https://guard-securityservice.vercel.app/" target="_blank" class="text-sm flex items-center">
+                                    <i class="fas fa-external-link-alt mr-1"></i> <span data-i18n="view_demo"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience 4 - Lumin'ia -->
+                    <div class="relative pl-16 pb-8 group">
+                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                            <p class="text-lg font-medium text-gray-900 dark:text-white mb-1 output-line">Lumin'ia • Madagascar</p>
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                                <h3 class="text-base text-gray-600 dark:text-gray-300" data-i18n="exp_frontend_dev">Développeur Full-Stack - CDI</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_luminia">Novembre 2024 - Octobre 2025</span>
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="exp_luminia_desc">
+                                Participation à la réalisation frontend du site web de l'entreprise. Implémentation d'interfaces réactives et optimisation de l'expérience utilisateur. Création d'une application web pour trouver, comparer et réserver des salles de sport à Antananarivo, développée avec Next.js, Laravel, MySQL et OpenStreetMap.
+                            </p>
+                            <div class="flex space-x-3 mt-4">
+                                <a href="https://luminia-mdg.com/" target="_blank" class="text-sm flex items-center">
+                                    <i class="fas fa-external-link-alt mr-1"></i> <span data-i18n="view_demo"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience 5 - Haona Soa -->
+                    <div class="relative pl-16 pb-8 group">
+                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                            <p class="text-lg font-medium text-gray-900 dark:text-white mb-1 output-line">ONG Haona Soa • Madagascar</p>
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                                <h3 class="text-base text-gray-600 dark:text-gray-300" data-i18n="exp_fullstack_dev">Développeur Full-Stack - CDD</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_haona">Janvier - Avril 2024</span>
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="exp_haona_desc">
+                                Contribution au développement d'une application mobile de sensibilisation des femmes au changement climatique dans la région de Haute Matsiatra. Développement selon la plateforme : KaiOS (Vue.js) – équipe de 2 (back & front) ; Android (Ionic-React) – équipe de 4 (front).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Competitions -->
+                    <div class="relative pl-16 group">
+                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                                <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="exp_competitions">Compétitions</h3>
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-300 output-line mt-4">
+                                <span class="font-medium">40th Cloudflight Coding Contest - Algo - 2024 - Madagascar</span><br>
+                                <span class="text-gray-600 dark:text-gray-400">School : 4ème <span data-i18n="exp_place">place</span><br>
+                                    Classic : 4ème <span data-i18n="exp_place">place</span></span>
+                            </p>
+                            <p class="text-gray-700 dark:text-gray-300 output-line">
+                                <span class="font-medium">Weekly December GDG On Campus of ISPM (Catégorie dev) -
+                                    2023</span><br>
+                                <span class="text-gray-600 dark:text-gray-400"><span data-i18n="exp_a_project">Un projet de 48h pour chaque weekend</span>; 4ème <span data-i18n="exp_place">place</span></span>
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="section-divider"></div>
-
-    <!-- Projects section -->
     <section id="projects" class="mb-20 fade-in language-transition">
         <div class="max-w-4xl mx-auto">
+            <p class="story-chapter" data-i18n="ch_projects">Chapitre 3 · Les planètes explorées</p>
+            <p class="story-intro text-gray-600 dark:text-gray-400" data-i18n="ch_projects_text">Ce que j'ai construit en chemin.</p>
             <div class="terminal-output mb-8">
                 <p class="mono text-gray-600 dark:text-gray-400 command-line" data-i18n="projects_cmd">cd projects/ && ls -l</p>
                 <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6" data-i18n="projects_title">Projets</h2>
@@ -576,6 +670,10 @@
                 </div>
 
                 <!-- Tourism accommodation showcase (CDD Jan-Feb 2026) -->
+                </div>
+                <details class="more-projects text-gray-600 dark:text-gray-300">
+                    <summary class="mono" data-i18n="projects_more">Voir les autres projets</summary>
+                    <div class="grid grid-cols-1 gap-6">
                 <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover project-card">
                     <div class="flex justify-between items-start mb-4">
                         <h3 class="text-xl font-medium text-gray-900 dark:text-white" data-i18n="chalet_vitrine_title">Site Vitrine Hébergement Touristique</h3>
@@ -686,312 +784,102 @@
                         </a>
                     </div>
                 </div>
+                    </div>
+                </details>
+                <div>
             </div>
         </div>
     </section>
 
-    <div class="section-divider"></div>
-
-    <!-- Experience section -->
-    <section id="experiences" class="mb-20 fade-in language-transition">
+    <section id="skills" class="mb-20 fade-in language-transition">
         <div class="max-w-4xl mx-auto">
+            <p class="story-chapter" data-i18n="ch_skills">Chapitre 4 · L'équipement de bord</p>
+            <p class="story-intro text-gray-600 dark:text-gray-400" data-i18n="ch_skills_text">Les outils qui m'accompagnent à chaque mission.</p>
             <div class="terminal-output mb-8">
-                <p class="mono text-gray-600 dark:text-gray-400 command-line" data-i18n="exp_cmd">cat experience.txt</p>
-                <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6" data-i18n="exp_title">Expériences Professionnelles</h2>
+                <p class="mono text-gray-600 dark:text-gray-400 command-line" data-i18n="skills_cmd">ls skills/</p>
+                <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6" data-i18n="skills_title">Compétences Techniques</h2>
             </div>
 
-            <div class="space-y-8">
-                <!-- Timeline container -->
-                <div class="relative">
-                    <!-- Timeline line -->
-                    <div class="absolute left-5 h-full w-0.5 bg-green-200 dark:bg-gray-700"></div>
-
-                    <!-- Experience 0 - Blue Valoris -->
-                    <div class="relative pl-16 pb-8 group">
-                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
-                            <i class="fas fa-building"></i>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center mr-4">
+                            <i class="fas fa-code text-green-500 dark:text-green-400"></i>
                         </div>
-                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                                <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="exp_bv_dev">Développeur Full-Stack</h3>
-                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_bv">Janvier 2026 - présent</span>
-                            </div>
-                            <p class="text-gray-600 dark:text-gray-400 mb-3 output-line">Blue Valoris • Madagascar</p>
-                            <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="exp_bv_desc">
-                                Conception et livraison de plateformes métier (Laravel, PostgreSQL, Next.js en TypeScript), dans l'immobilier, le portage salarial et la vente de briques logicielles : 4 produits en production. Intégration d'agents IA qui lisent des documents et en extraient des données vérifiées, validées par l'utilisateur avant enregistrement.
-                            </p>
-                        </div>
+                        <h3 class="mono text-xl font-semibold" data-i18n="skills_languages">Back-end</h3>
                     </div>
-
-                    <!-- Experience 1 - Lantorian -->
-                    <div class="relative pl-16 pb-8 group">
-                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
-                            <i class="fas fa-building"></i>
-                        </div>
-                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                                <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="exp_lantorian_dev">Développeur Full-Stack</h3>
-                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_lantorian">Octobre 2025 - Janvier 2026</span>
-                            </div>
-                            <p class="text-gray-600 dark:text-gray-400 mb-3 output-line">Lantorian • Madagascar</p>
-                            <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="exp_lantorian_desc">
-                                Application de gestion du stock et des ventes d'un réseau de boutiques et de son entrepôt, sur web et Android, avec transferts entre boutiques et synchronisation (Laravel, React, PostgreSQL).
-                            </p>
-                        </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag px-3 py-1 rounded-full text-sm">PHP 8</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Symfony 7</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Laravel 12/13</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">CodeIgniter</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">API REST</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Python (FastAPI)</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Java</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">C</span>
                     </div>
-
-                    <!-- Experience 2 - Freelance -->
-                    <div class="relative pl-16 pb-8 group">
-                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
-                            <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center mr-4">
+                            <i class="fas fa-cubes text-green-500 dark:text-green-400"></i>
                         </div>
-                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                                <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="exp_freelance_dev">Développeur Freelance</h3>
-                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_freelance">Décembre 2025 - Février 2026</span>
-                            </div>
-                            <p class="text-gray-700 dark:text-gray-300 output-line mb-2" data-i18n="exp_freelance_desc">Développement de projets web en freelance :</p>
-                            <ul class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400 text-sm">
-                                <li data-i18n="exp_freelance_p1">Site Vitrine Hébergement Touristique — Déc 2025 · Next.js, React, Tailwind CSS</li>
-                                <li data-i18n="exp_freelance_p2">Plateforme B2B Formation & Conseil — Jan–Fév 2026 · Next.js, Laravel, PostgreSQL, Tailwind CSS</li>
-                            </ul>
-                        </div>
+                        <h3 class="mono text-xl font-semibold" data-i18n="skills_frameworks">Front-end</h3>
                     </div>
-
-                    <!-- Experience 3 - eTech -->
-                    <div class="relative pl-16 pb-8 group">
-                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                                <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="exp_etech_dev">Développeur Full-Stack - Stage</h3>
-                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_etech">Mai 2025 - Août 2025</span>
-                            </div>
-                            <p class="text-gray-600 dark:text-gray-400 mb-3 output-line">eTech • Madagascar</p>
-                            <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="exp_etech_desc">
-                                Développement d'une application web de surveillance en temps réel (destinée à la sécurité) avec un back-end en Symfony, utilisant Mercure pour le push temps réel vers le front-end. Conception d'une UX réactive avec React pour une interface dynamique, fluide et moderne. Implémentation de communications bidirectionnelles côté client/serveur (pub/sub, actualisation live sans rafraîchissement manuel).
-                            </p>
-                            <div class="flex space-x-3 mt-4">
-                                <a href="https://guard-securityservice.vercel.app/" target="_blank" class="text-sm flex items-center">
-                                    <i class="fas fa-external-link-alt mr-1"></i> <span data-i18n="view_demo"></span>
-                                </a>
-                            </div>
-                        </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag px-3 py-1 rounded-full text-sm">JavaScript</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">TypeScript</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Next.js 16</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">React 19</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Vue.js</span>
                     </div>
-
-                    <!-- Experience 4 - Lumin'ia -->
-                    <div class="relative pl-16 pb-8 group">
-                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
-                            <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center mr-4">
+                            <i class="fas fa-robot text-green-500 dark:text-green-400"></i>
                         </div>
-                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                                <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="exp_frontend_dev">Développeur Full-Stack - CDI</h3>
-                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_luminia">Novembre 2024 - Octobre 2025</span>
-                            </div>
-                            <p class="text-gray-600 dark:text-gray-400 mb-3 output-line">Lumin'ia • Madagascar</p>
-                            <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="exp_luminia_desc">
-                                Participation à la réalisation frontend du site web de l'entreprise. Implémentation d'interfaces réactives et optimisation de l'expérience utilisateur. Création d'une application web pour trouver, comparer et réserver des salles de sport à Antananarivo, développée avec Next.js, Laravel, MySQL et OpenStreetMap.
-                            </p>
-                            <div class="flex space-x-3 mt-4">
-                                <a href="https://luminia-mdg.com/" target="_blank" class="text-sm flex items-center">
-                                    <i class="fas fa-external-link-alt mr-1"></i> <span data-i18n="view_demo"></span>
-                                </a>
-                            </div>
-                        </div>
+                        <h3 class="mono text-xl font-semibold" data-i18n="skills_tools">IA appliquée</h3>
                     </div>
-
-                    <!-- Experience 5 - Haona Soa -->
-                    <div class="relative pl-16 pb-8 group">
-                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                                <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="exp_fullstack_dev">Développeur Full-Stack - CDD</h3>
-                                <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_haona">Janvier - Avril 2024</span>
-                            </div>
-                            <p class="text-gray-600 dark:text-gray-400 mb-3 output-line">ONG Haona Soa • Madagascar</p>
-                            <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="exp_haona_desc">
-                                Contribution au développement d'une application mobile de sensibilisation des femmes au changement climatique dans la région de Haute Matsiatra. Développement selon la plateforme : KaiOS (Vue.js) – équipe de 2 (back & front) ; Android (Ionic-React) – équipe de 4 (front).
-                            </p>
-                        </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag px-3 py-1 rounded-full text-sm">Claude Code (skills, sous-agents)</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Agents et RAG (embeddings, Qdrant)</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Extraction structurée par LLM</span>
                     </div>
-
-                    <!-- Competitions -->
-                    <div class="relative pl-16 group">
-                        <div class="absolute left-0 flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 text-green-500 dark:text-green-300 group-hover:bg-green-200 dark:group-hover:bg-green-800 transition">
-                            <i class="fas fa-trophy"></i>
+                </div>
+                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center mr-4">
+                            <i class="fas fa-database text-green-500 dark:text-green-400"></i>
                         </div>
-                        <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                            <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                                <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="exp_competitions">Compétitions</h3>
-                            </div>
-                            <p class="text-gray-700 dark:text-gray-300 output-line mt-4">
-                                <span class="font-medium">40th Cloudflight Coding Contest - Algo - 2024 - Madagascar</span><br>
-                                <span class="text-gray-600 dark:text-gray-400">School : 4ème <span data-i18n="exp_place">place</span><br>
-                                    Classic : 4ème <span data-i18n="exp_place">place</span></span>
-                            </p>
-                            <p class="text-gray-700 dark:text-gray-300 output-line">
-                                <span class="font-medium">Weekly December GDG On Campus of ISPM (Catégorie dev) -
-                                    2023</span><br>
-                                <span class="text-gray-600 dark:text-gray-400"><span data-i18n="exp_a_project">Un projet de 48h pour chaque weekend</span>; 4ème <span data-i18n="exp_place">place</span></span>
-                            </p>
-                        </div>
+                        <h3 class="mono text-xl font-semibold" data-i18n="skills_databases">Données & infrastructure</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag px-3 py-1 rounded-full text-sm">PostgreSQL</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">MySQL</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">NoSQL</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Redis</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Docker</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Vercel</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Supabase</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Git</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">GitHub</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Linux</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Arduino</span>
+                        <span class="tag px-3 py-1 rounded-full text-sm">Agile / Scrum</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="section-divider"></div>
 
-    <!-- Formation section -->
-    <section id="formation" class="mb-20 fade-in">
-        <div class="max-w-4xl mx-auto">
-            <div class="terminal-output mb-8">
-                <p class="mono text-gray-600 dark:text-gray-400 command-line" data-i18n="edu_cmd">cat formation.txt</p>
-                <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6" data-i18n="edu_title">Formations</h2>
-            </div>
 
-            <div class="space-y-8">
-
-                <!-- Formation 3 - Master 2 Université Côte d'Azur (MBDS) -->
-                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                        <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="edu_master2_title">MASTER 2</h3>
-                        <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_master2">2026 - en cours</span>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-400 mb-3 output-line">Université Côte d'Azur (MBDS)</p>
-                    <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="edu_master2_desc">
-                        Master 2 à l'Université Côte d'Azur (parcours MBDS).
-                    </p>
-                </div>
-
-                <!-- Formation 2 - Master 1 IT University -->
-                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                        <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="edu_master1_title">MASTER 1</h3>
-                        <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_master1">2025 - 2026</span>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-400 mb-3 output-line">IT University</p>
-                    <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="edu_master1_desc">
-                        Cycle Master en informatique à IT University, spécialisation en développement logiciel avancé, IA et systèmes intelligents. Approfondissement en architecture logicielle, cloud, data science et gestion de projet.
-                    </p>
-                </div>
-
-                <!-- Formation 1 - eTech -->
-                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                        <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="edu_php_title">Formation PHP Avancé</h3>
-                        <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_php_training">Mai 2025</span>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-400 mb-3 output-line">eTech • Madagascar</p>
-                    <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="edu_php_desc">
-                        Formation intensive en développement PHP avec le framework Symfony.
-                        Apprentissage des bonnes pratiques, architecture MVC, sécurité et performance des applications web.
-                    </p>
-                    <div class="mt-4">
-                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300" data-i18n="edu_php_skills">Compétences acquises:</span>
-                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 mt-2 space-y-1">
-                            <li data-i18n="edu_php_skill1">Développement d'applications web avec Symfony</li>
-                            <li data-i18n="edu_php_skill2">Conception d'API RESTful</li>
-                            <li data-i18n="edu_php_skill3">Optimisation des performances</li>
-                            <li data-i18n="edu_php_skill4">Sécurité des applications web</li>
-                            <li data-i18n="edu_php_skill5">Tests unitaires et fonctionnels</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Formation précédente -->
-                <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                        <h3 class="text-lg font-medium text-gray-900 dark:text-white" data-i18n="edu_licence_title">Licence en Informatique et Télécommunication</h3>
-                        <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="date_licence">2021 - 2024</span>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-400 mb-3 output-line">Institut Supérieur Polytechnique de Madagascar</p>
-                    <p class="text-gray-700 dark:text-gray-300 output-line" data-i18n="edu_licence_desc">
-                        Formation complète en informatique avec spécialisation en développement logiciel et systèmes intelligents.
-                        Acquisition de compétences en programmation, bases de données et intelligence artificielle.
-                    </p>
-                </div>
-                <!-- Certifications GRID -->
-                <div class="mb-12">
-                    <div class="terminal-output mb-8">
-                        <p class="mono text-gray-600 dark:text-gray-400 command-line" data-i18n="cert_cmd">ls certifications/</p>
-                        <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6" data-i18n="cert_title">Certifications</h2>
-                    </div>
-                    <!-- Grille responsive -->
-                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-                        <!-- Certification 1 -->
-                        <button
-                            class="relative group rounded-xl overflow-hidden border-2 border-green-300 dark:border-green-800 bg-white dark:bg-darkgray shadow hover:shadow-xl hover:border-green-600 dark:hover:border-green-400 transition-all duration-200 focus:outline-none"
-                            onclick="openCertModal('https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/153603941', 'Framework Valley: React (Codédex, 2025)', 'https://www.credential.net/3bcdfe58-9824-4b78-888c-d0d17f8ce0a7#acc.hq04WnEJ')">
-                            <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/153603941"
-                                alt="Certification React Codédex" loading="lazy" decoding="async"
-                                class="object-cover w-full h-28 sm:h-32 md:h-36 opacity-90 group-hover:opacity-100 transition duration-300" />
-                            <div
-                                class="absolute inset-0 bg-gradient-to-t from-green-400/60 dark:from-green-800/70 to-transparent opacity-80 group-hover:opacity-90 transition duration-300">
-                            </div>
-                            <div
-                                class="absolute bottom-0 left-0 w-full px-2 py-1 bg-black/70 text-white text-xs text-center">
-                                Framework Valley: React
-                            </div>
-                            <div> 
-                                 <i class="rounded-full shadow absolute top-2 right-2 bg-white dark:bg-darkgray/80 fas fa-external-link-alt text-green-600 dark:text-green-400 p-2"></i>
-                            </div>
-                        </button>
-                            <!-- Certification PHP -->
-                            <button
-                                class="relative group rounded-xl overflow-hidden border-2 border-green-300 dark:border-green-800 bg-white dark:bg-darkgray shadow hover:shadow-xl hover:border-green-600 dark:hover:border-green-400 transition-all duration-200 focus:outline-none"
-                                onclick="openCertModal('src/assets/php_certif.jpg', 'Certification PHP Avancé (eTech, 2025)', '')">
-                                <img src="src/assets/php_certif.jpg"
-                                    alt="Certification PHP Avancé" loading="lazy" decoding="async"
-                                    class="object-cover w-full h-28 sm:h-32 md:h-36 opacity-90 group-hover:opacity-100 transition duration-300" />
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-green-400/60 dark:from-green-800/70 to-transparent opacity-80 group-hover:opacity-90 transition duration-300">
-                                </div>
-                                <div
-                                    class="absolute bottom-0 left-0 w-full px-2 py-1 bg-black/70 text-white text-xs text-center">
-                                    PHP Avancé 
-                                </div>
-                                <div> 
-                                 <i class="rounded-full shadow absolute top-2 right-2 bg-white dark:bg-darkgray/80 fas fa-external-link-alt text-green-600 dark:text-green-400 p-2"></i>
-                                </div>
-                            </button>
-                        <!-- Add more certifications as needed -->
-                    </div>
-                </div>
-                <!-- /Certifications GRID -->
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- Game section -->
-    <section id="game" class="mb-20 fade-in hidden md:block">
-        <div class="max-w-4xl mx-auto">
-            <div class="terminal-output mb-8">
-                <p class="mono text-gray-600 dark:text-gray-400 command-line">./play-arcade.sh</p>
-                <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6">Arcade Game</h2>
-            </div>
-
-            <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in cursor-pointer hover:shadow-lg transition-shadow" onclick="openGameModal()">
-                <div class="text-center">
-                    <i class="fas fa-gamepad text-3xl text-green-500 mb-3"></i>
-                    <h3 class="text-lg font-semibold mb-2">Galactic Defender</h3>
-                    <p class="text-gray-600 dark:text-gray-400 text-sm">Jeu de tir spatial rétro</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider"></div>
-    <!--Contact section -->
     <section id="contact" class="mb-20 fade-in">
         <div class="max-w-4xl mx-auto">
+            <p class="story-chapter" data-i18n="ch_contact">Chapitre 5 · Prochaine destination</p>
+            <p class="story-intro text-gray-600 dark:text-gray-400" data-i18n="ch_contact_text">La suite du voyage pourrait se faire ensemble.</p>
             <div class="terminal-output mb-8">
                 <p class="mono text-gray-600 dark:text-gray-400 command-line">./contact_form.sh</p>
                 <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6" data-i18n="contact_title">Me contacter</h2>
@@ -1041,6 +929,23 @@
                     <i class="fas fa-paper-plane mr-2"></i> <span data-i18n="send_button">Envoyer</span>
                 </button>
             </form>
+        </div>
+    </section>
+
+    <section id="game" class="mb-20 fade-in hidden md:block">
+        <div class="max-w-4xl mx-auto">
+            <div class="terminal-output mb-8">
+                <p class="mono text-gray-600 dark:text-gray-400 command-line">./play-arcade.sh</p>
+                <h2 class="mono text-2xl font-medium text-gray-900 dark:text-white mt-4 mb-6">Arcade Game</h2>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-darkgray p-6 rounded-lg border border-gray-200 dark:border-gray-700 card-hover fade-in cursor-pointer hover:shadow-lg transition-shadow" onclick="openGameModal()">
+                <div class="text-center">
+                    <i class="fas fa-gamepad text-3xl text-green-500 mb-3"></i>
+                    <h3 class="text-lg font-semibold mb-2">Galactic Defender</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Jeu de tir spatial rétro</p>
+                </div>
+            </div>
         </div>
     </section>
 </main>
@@ -1133,21 +1038,6 @@
     })();
 </script>
 
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.min.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
-  }
-}
-</script>
-<script>
-    // La scène n'est chargée qu'une fois la page prête : three.js pèse plus lourd que
-    // tout le reste du site et ne doit pas retarder l'écran de chargement.
-    window.addEventListener('load', function () {
-        import('./src/dist/script/orb.min.js');
-    });
-</script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll("img").forEach(img => {

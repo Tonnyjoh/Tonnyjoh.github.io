@@ -2,10 +2,22 @@
 // Keyed by `data-i18n` / `data-i18n-attr` values consumed in language.js.
 const translations = {
   en: {
+    "projects_more": "See the other projects",
+    // Story chapters
+    "ch_formation": "Chapter 1 · Liftoff",
+    "ch_formation_text": "A degree at ISPM (2021-2024), then a Master 1 at IT University and a Master 2 MBDS at Université Côte d'Azur. In 2024, 4th place at the Cloudflight Coding Contest.",
+    "ch_experiences": "Chapter 2 · The journey",
+    "ch_experiences_text": "From a mobile app for an NGO, a gym-booking platform and an internship, to business platforms in production: each step taught me to deliver end to end.",
+    "ch_projects": "Chapter 3 · Planets explored",
+    "ch_projects_text": "From business platforms to mobile apps: what I built along the way, each with its stack and my role.",
+    "ch_skills": "Chapter 4 · Onboard equipment",
+    "ch_skills_text": "PHP (Laravel, Symfony), Next.js and TypeScript, and AI kept on a leash: I work with coding agents, but I review and correct, the decision stays human.",
+    "ch_contact": "Chapter 5 · Next destination",
+    "ch_contact_text": "A platform to launch, or documents an AI should read? Let's write the next leg together.",
     // Header & About
     "whoami": "whoami",
-    "developer_title": "Full-Stack Developer",
-    "about_text": "Full-stack developer with a solid track record of delivering end-to-end web applications, from architecture and API design through to fast, responsive interfaces. I turn complex business needs into scalable, production-ready solutions, with constant attention to code quality, technical excellence and measurable impact.",
+    "developer_title": "Full-stack PHP developer · Applied AI",
+    "about_text": "I deliver business platforms and AI agents that read your documents without making anything up. Nearly 3 years of experience, 4 products shipped. Here is the journey, from my first steps to today.",
     "contact_sh": "./contact.sh",
     
     // Navigation
@@ -18,10 +30,10 @@ const translations = {
     // Skills section
     "skills_cmd": "ls skills/",
     "skills_title": "Technical Skills",
-    "skills_languages": "Programming Languages",
-    "skills_frameworks": "Frameworks",
-    "skills_databases": "Databases",
-    "skills_tools": "Tools & Technologies",
+    "skills_languages": "Back-end",
+    "skills_frameworks": "Front-end",
+    "skills_databases": "Data & infrastructure",
+    "skills_tools": "Applied AI",
     
     // Projects section
     "projects_cmd": "cd projects/ && ls -l",
@@ -144,10 +156,22 @@ const translations = {
     "image_unavailable": "Image unavailable"
   },
   fr: {
+    "projects_more": "Voir les autres projets",
+    // Story chapters
+    "ch_formation": "Chapitre 1 · Le décollage",
+    "ch_formation_text": "Une licence à l'ISPM (2021-2024), puis un Master 1 à l'IT University et un Master 2 MBDS à l'Université Côte d'Azur. En 2024, 4e au Cloudflight Coding Contest.",
+    "ch_experiences": "Chapitre 2 · Le voyage",
+    "ch_experiences_text": "D'une application mobile pour une ONG, d'une plateforme de réservation de salles de sport et d'un stage jusqu'aux plateformes métier en production : chaque étape m'a appris à livrer de bout en bout.",
+    "ch_projects": "Chapitre 3 · Les planètes explorées",
+    "ch_projects_text": "Des plateformes métier aux applications mobiles : ce que j'ai construit en chemin, chacun avec sa stack et mon rôle.",
+    "ch_skills": "Chapitre 4 · L'équipement de bord",
+    "ch_skills_text": "PHP (Laravel, Symfony), Next.js et TypeScript, et une IA cadrée : je travaille avec des agents de code, mais je relis et corrige, la décision reste humaine.",
+    "ch_contact": "Chapitre 5 · Prochaine destination",
+    "ch_contact_text": "Une plateforme à lancer, ou des documents qu'une IA doit lire ? Écrivons la suite ensemble.",
     // Header & About
     "whoami": "whoami",
-    "developer_title": "Développeur Full-Stack",
-    "about_text": "Développeur full-stack avec un solide historique de livraison d'applications web de bout en bout, de l'architecture et de la conception d'API jusqu'à des interfaces réactives et performantes. Capable de traduire des besoins métier complexes en solutions scalables et prêtes pour la production, avec une attention constante à la qualité du code, à l'excellence technique et à l'impact mesurable.",
+    "developer_title": "Développeur full-stack PHP · IA appliquée",
+    "about_text": "Je livre des plateformes métier et des agents IA qui lisent vos documents sans rien inventer. Près de 3 ans d'expérience, 4 produits livrés. Voici le voyage, de mes premiers pas à aujourd'hui.",
     "contact_sh": "./contact.sh",
     
     // Navigation
@@ -160,10 +184,10 @@ const translations = {
     // Skills section
     "skills_cmd": "ls skills/",
     "skills_title": "Compétences Techniques",
-    "skills_languages": "Langages de programmation",
-    "skills_frameworks": "Frameworks",
-    "skills_databases": "Base de données",
-    "skills_tools": "Outils & Technologies",
+    "skills_languages": "Back-end",
+    "skills_frameworks": "Front-end",
+    "skills_databases": "Données & infrastructure",
+    "skills_tools": "IA appliquée",
     
     // Projects section
     "projects_cmd": "cd projects/ && ls -l",
